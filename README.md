@@ -12,9 +12,13 @@ The labels are **Claude Opus labels, not human gold**. Treat agreement with them
 | `data/train.jsonl` | 50 papers. |
 | `data/test.jsonl` | 50 papers. |
 | `score.py` | Scorer. Python 3, standard library only. |
+| `REPORT.md` | Results of one local classifier: audit, test, train, costs and limits. |
+| `predictions/positives.jsonl` | 1,022 predicted positives: `arxiv_id`, `url`, `title`, `catalogue`, `reason`, `rubric_sha`, `model`. |
 | `LICENSE` | Licences. |
 
 Each data row has: `arxiv_id`, `url`, `title`, `abstract`, `include`, `catalogue`, `stratum`, `stratum_population`.
+
+**Warning:** `predictions/positives.jsonl` is a list of candidates, not a classified set. An audit gives a precision of 0.28 (14/50, 95% interval 0.175 to 0.417). See `REPORT.md`.
 
 ## Sample and strata
 
