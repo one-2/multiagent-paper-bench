@@ -1,11 +1,14 @@
 This repository has three kinds of content.
 
 1. Code (score.py): MIT License.
-2. Labels and documentation (the include and catalogue values, LABELS.md, README.md):
+2. Labels and documentation (the include and catalogue values, LABELS.md, README.md,
+   REPORT.md, and the reason text in predictions/positives.jsonl):
    Creative Commons Attribution 4.0 International (CC BY 4.0).
    Legal code: https://creativecommons.org/licenses/by/4.0/legalcode
 3. Paper titles and abstracts: arXiv metadata, CC0 1.0.
    https://creativecommons.org/publicdomain/zero/1.0/
+
+This repository claims no rights over third-party paper text.
 
 MIT License
 

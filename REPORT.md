@@ -1,6 +1,11 @@
 # Report: multi-agent paper classifier
 
-The classifier is not precise enough for use without a check. An audit of its predicted positives gives a precision of 14/50 = 0.28 (95% Wilson interval 0.175 to 0.417). Treat [`predictions/positives.jsonl`](predictions/positives.jsonl) as a list of candidates, not as a classified set.
+The classifier is not precise enough for use without a check. **Its precision on the corpus is much lower than its test precision.**
+
+- Test precision: 0.791 (n=50, 10 positives, mean of 3 runs, range 0.769 to 0.833).
+- Audit precision on the corpus: 0.28 (14/50, 95% Wilson interval 0.175 to 0.417).
+
+The predicted positives in [`predictions/positives.jsonl`](predictions/positives.jsonl) are unverified candidates, not a classified set.
 
 All labels in this report are Claude Opus labels, not human gold. "Precision" and "recall" mean agreement with these labels. Numbers are measured unless marked **inferred**.
 
@@ -58,7 +63,7 @@ A new test of this explanation needs more labelled papers from stratum `c` among
 
 ## Test set (n=50, 10 positives, 3 runs)
 
-Each cell of a run shows the value and the 95% interval. Precision and recall use Wilson intervals. F1 uses a bootstrap interval.
+In the run rows of this table and of the train table, the precision, recall and F1 cells show the value and the 95% interval. Precision and recall use Wilson intervals. F1 uses a bootstrap interval. The weighted precision and catalogue accuracy cells show the value only, with no interval.
 
 | Run | tp/fp/fn | Precision | Recall | F1 | Weighted precision | Catalogue accuracy |
 | --- | --- | --- | --- | --- | --- | --- |

@@ -2,6 +2,13 @@
 
 100 arXiv papers labelled for one question: is the paper about risks, or test settings, that come from interaction between AI agents? Use it to measure a paper classifier.
 
+**Warning: the precision of the local classifier on the corpus is much lower than its test precision.**
+
+- Test precision: 0.791 (n=50, 10 positives, mean of 3 runs, range 0.769 to 0.833).
+- Audit precision on the corpus: 0.28 (14/50, 95% Wilson interval 0.175 to 0.417).
+
+The predicted positives in `predictions/positives.jsonl` are unverified candidates, not a classified set. See `REPORT.md`.
+
 The labels are **Claude Opus labels, not human gold**. Treat agreement with them as agreement with that model. Two Claude Opus agents label each paper independently. A third Claude Opus agent decides disagreements. A human has not checked the labels.
 
 ## Files
@@ -17,8 +24,6 @@ The labels are **Claude Opus labels, not human gold**. Treat agreement with them
 | `LICENSE` | Licences. |
 
 Each data row has: `arxiv_id`, `url`, `title`, `abstract`, `include`, `catalogue`, `stratum`, `stratum_population`.
-
-**Warning:** `predictions/positives.jsonl` is a list of candidates, not a classified set. An audit gives a precision of 0.28 (14/50, 95% interval 0.175 to 0.417). See `REPORT.md`.
 
 ## Sample and strata
 
@@ -78,5 +83,7 @@ Do not tune a classifier on the test file.
 | Content | Licence |
 | --- | --- |
 | Titles and abstracts | arXiv metadata, CC0 1.0 |
-| Labels and `LABELS.md` | CC BY 4.0 |
+| Labels, `LABELS.md`, `README.md`, `REPORT.md` and the `reason` text in `predictions/positives.jsonl` | CC BY 4.0 |
 | Code | MIT |
+
+This repository claims no rights over third-party paper text.
